@@ -1,0 +1,157 @@
+{
+  "_synthetic_notice": "Synthetic sample data invented for CloudWatchman demos/tests. Not from a real cloud account.",
+  "Records": [
+    {
+      "eventTime": "2026-01-05T09:14:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.44",
+      "userIdentity": {
+        "type": "Root",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:root"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "No",
+        "LoginTo": "https://console.aws.amazon.com/"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-01-05T09:16:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.44",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "deploy-bot",
+        "accountId": "111122223333"
+      },
+      "requestParameters": {
+        "userName": "deploy-bot",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-01-05T09:18:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "AuthorizeSecurityGroupIngress",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.44",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "deploy-bot",
+        "accountId": "111122223333"
+      },
+      "requestParameters": {
+        "groupId": "sg-0synthetic00001",
+        "ipPermissions": {
+          "items": [
+            {
+              "ipProtocol": "tcp",
+              "fromPort": 22,
+              "toPort": 22,
+              "ipRanges": {
+                "items": [
+                  {
+                    "cidrIp": "0.0.0.0/0"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-01-05T09:20:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.44",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "deploy-bot",
+        "accountId": "111122223333"
+      },
+      "requestParameters": {
+        "bucketName": "synthetic-customer-exports",
+        "bucketPolicy": {
+          "Statement": [
+            {
+              "Sid": "PublicRead",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::synthetic-customer-exports/*"
+            }
+          ]
+        }
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-01-05T09:22:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.44",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "deploy-bot",
+        "accountId": "111122223333"
+      },
+      "requestParameters": {
+        "userName": "finance-admin"
+      },
+      "responseElements": {
+        "accessKey": {
+          "accessKeyId": "AKIASYNTHETIC00001",
+          "userName": "finance-admin"
+        }
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-01-05T09:25:00Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.44",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "deploy-bot",
+        "accountId": "111122223333"
+      },
+      "requestParameters": {
+        "name": "organization-trail"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-01-05T10:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "analyst",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333"
+    }
+  ]
+}

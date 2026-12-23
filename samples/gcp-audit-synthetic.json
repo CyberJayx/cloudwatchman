@@ -1,0 +1,99 @@
+{
+  "_synthetic_notice": "Synthetic sample data invented for CloudWatchman demos/tests. Not from a real cloud account.",
+  "entries": [
+    {
+      "timestamp": "2026-01-05T12:01:00Z",
+      "logName": "projects/synthetic-project/logs/cloudaudit.googleapis.com%2Factivity",
+      "resource": {
+        "type": "gcs_bucket",
+        "labels": {
+          "bucket_name": "synthetic-exports",
+          "location": "us-central1"
+        }
+      },
+      "protoPayload": {
+        "serviceName": "storage.googleapis.com",
+        "methodName": "storage.setIamPolicy",
+        "resourceName": "projects/_/buckets/synthetic-exports",
+        "authenticationInfo": {
+          "principalEmail": "ops@example.com"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.120"
+        },
+        "request": {
+          "policy": {
+            "bindings": [
+              {
+                "role": "roles/storage.objectViewer",
+                "members": [
+                  "allUsers"
+                ]
+              }
+            ]
+          }
+        },
+        "status": {}
+      }
+    },
+    {
+      "timestamp": "2026-01-05T12:04:00Z",
+      "logName": "projects/synthetic-project/logs/cloudaudit.googleapis.com%2Factivity",
+      "resource": {
+        "type": "gce_firewall_rule",
+        "labels": {
+          "location": "asia-east1"
+        }
+      },
+      "protoPayload": {
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.firewalls.insert",
+        "resourceName": "projects/synthetic-project/global/firewalls/synthetic-open-ssh",
+        "authenticationInfo": {
+          "principalEmail": "ops@example.com"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.120"
+        },
+        "request": {
+          "name": "synthetic-open-ssh",
+          "sourceRanges": [
+            "0.0.0.0/0"
+          ],
+          "allowed": [
+            {
+              "IPProtocol": "tcp",
+              "ports": [
+                "22"
+              ]
+            }
+          ]
+        },
+        "status": {}
+      }
+    },
+    {
+      "timestamp": "2026-01-05T12:07:00Z",
+      "logName": "projects/synthetic-project/logs/cloudaudit.googleapis.com%2Factivity",
+      "resource": {
+        "type": "service_account",
+        "labels": {
+          "location": "us-central1"
+        }
+      },
+      "protoPayload": {
+        "serviceName": "iam.googleapis.com",
+        "methodName": "google.iam.admin.v1.CreateServiceAccountKey",
+        "resourceName": "projects/synthetic-project/serviceAccounts/deploy@synthetic-project.iam.gserviceaccount.com",
+        "authenticationInfo": {
+          "principalEmail": "ops@example.com"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.120"
+        },
+        "request": {},
+        "status": {}
+      }
+    }
+  ]
+}

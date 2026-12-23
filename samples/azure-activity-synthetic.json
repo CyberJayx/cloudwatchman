@@ -1,0 +1,54 @@
+{
+  "_synthetic_notice": "Synthetic sample data invented for CloudWatchman demos/tests. Not from a real cloud account.",
+  "value": [
+    {
+      "eventTimestamp": "2026-01-05T11:02:00Z",
+      "operationName": {
+        "value": "Microsoft.Authorization/roleAssignments/write"
+      },
+      "caller": "contractor@example.com",
+      "status": {
+        "value": "Succeeded"
+      },
+      "location": "westeurope",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/synthetic-1",
+      "properties": {
+        "principalId": "synthetic-principal-1",
+        "roleDefinitionId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/owner",
+        "roleName": "roles/owner",
+        "ipAddress": "203.0.113.90"
+      }
+    },
+    {
+      "eventTimestamp": "2026-01-05T11:05:00Z",
+      "operationName": {
+        "value": "Microsoft.Storage/storageAccounts/write"
+      },
+      "caller": "contractor@example.com",
+      "status": {
+        "value": "Succeeded"
+      },
+      "location": "westeurope",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Storage/storageAccounts/syntheticstore",
+      "properties": {
+        "allowBlobPublicAccess": true,
+        "ipAddress": "203.0.113.90"
+      }
+    },
+    {
+      "eventTimestamp": "2026-01-05T11:09:00Z",
+      "operationName": {
+        "value": "Microsoft.Insights/diagnosticSettings/delete"
+      },
+      "caller": "contractor@example.com",
+      "status": {
+        "value": "Succeeded"
+      },
+      "location": "westeurope",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/microsoft.insights/diagnosticSettings/synthetic-diag",
+      "properties": {
+        "ipAddress": "203.0.113.90"
+      }
+    }
+  ]
+}
