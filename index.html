@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudWatchman — cloud audit-log detection pack</title>
+  <meta name="description" content="Offline, defensive detection pack for AWS CloudTrail, Azure Activity Log and GCP audit log JSON. MITRE ATT&CK mapped findings with response playbooks.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Blue-team detection pack · defensive · offline</p>
+      <h1>CloudWatchman</h1>
+      <p class="lede">
+        Paste AWS CloudTrail, Azure Activity Log or GCP audit-log JSON and get
+        MITRE ATT&amp;CK&ndash;mapped findings with evidence and a response playbook.
+        Everything runs in your browser: no uploads, no cloud API calls, no scanning.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="analyse-heading">
+      <h2 id="analyse-heading">Analyse audit-log JSON</h2>
+      <p class="hint">
+        Accepted shapes: a CloudTrail <code>{ "Records": [...] }</code> export, an Azure
+        <code>{ "value": [...] }</code> export, a GCP <code>{ "entries": [...] }</code> export,
+        a bare array of events, or a single event. Do not paste real credentials or secrets.
+      </p>
+
+      <label for="expected-regions">Expected regions (comma-separated, optional — enables CW-006)</label>
+      <input id="expected-regions" type="text" autocomplete="off" spellcheck="false"
+             placeholder="us-east-1, us-west-2, westeurope, us-central1">
+
+      <label for="input">Audit-log JSON</label>
+      <textarea id="input" rows="12" spellcheck="false"
+                placeholder='Paste audit-log JSON here, or load the bundled synthetic sample.'></textarea>
+
+      <div class="actions">
+        <button id="analyse" type="button" class="primary">Analyse</button>
+        <button id="load-sample" type="button">Load synthetic sample</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="panel" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Findings</h2>
+      <div id="summary" class="summary-grid"></div>
+      <label for="severity-filter">Filter by severity</label>
+      <select id="severity-filter">
+        <option value="all">All severities</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <div id="findings" class="findings"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="detections-heading">
+      <h2 id="detections-heading">Detection catalog</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Detection</th><th>Base severity</th><th>MITRE ATT&amp;CK</th></tr>
+          </thead>
+          <tbody id="catalog-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">
+        Bundled samples are synthetic: invented accounts, TEST-NET IPs and example.com
+        identities imitating real log shapes. See the README for limitations.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>CloudWatchman by Cyberjay · MIT licensed · Defensive use only — analyse logs you are authorised to review.</p>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
